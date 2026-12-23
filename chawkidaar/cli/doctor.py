@@ -16,8 +16,7 @@ REQUIRED_PACKAGES = [
     "sqlmodel",
     "pydantic",
     "yaml",  # pyyaml
-    "telegram",  # python-telegram-bot
-    "git",  # gitpython
+    "httpx",
     "dotenv",  # python-dotenv
 ]
 

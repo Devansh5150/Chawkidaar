@@ -4,9 +4,9 @@ Defines Pydantic v2 configuration models for project metadata, AI agent settings
 loop engine options, verification commands, and notification channels.
 """
 
-from typing import List
+from typing import List, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class ProjectMetadata(BaseModel):
@@ -18,15 +18,26 @@ class ProjectMetadata(BaseModel):
         default="Production-Grade Autonomous AI Monitoring & Agent System",
         description="Project summary description",
     )
-    environment: str = Field(default="development", description="Execution environment")
+    environment: Literal["development", "staging", "production", "test"] = Field(
+        default="development", description="Execution environment"
+    )
+
+    @field_validator("name", "version")
+    @classmethod
+    def validate_non_empty(cls, v: str, info) -> str:
+        v_stripped = v.strip()
+        if not v_stripped:
+            msg = f"Field '{info.field_name}' cannot be empty or whitespace."
+            raise ValueError(msg)
+        return v_stripped
 
 
 class AgentConfig(BaseModel):
     """Configuration for AI agent execution."""
 
-    agent_type: str = Field(
+    agent_type: Literal["antigravity", "claude", "custom", "mock"] = Field(
         default="antigravity",
-        description="Coding agent framework identifier (e.g. antigravity, claude)",
+        description="Coding agent framework identifier",
     )
     model: str = Field(default="gemini-3.6-flash", description="AI Model identifier")
     max_loops: int = Field(
@@ -35,6 +46,19 @@ class AgentConfig(BaseModel):
     timeout_seconds: int = Field(
         default=600, ge=1, description="Execution timeout per step in seconds"
     )
+
+    command: str = Field(
+        default="",
+        description="Command for agent_type 'custom'. Reads the task on stdin",
+    )
+
+    @field_validator("model")
+    @classmethod
+    def validate_non_empty(cls, v: str) -> str:
+        v_stripped = v.strip()
+        if not v_stripped:
+            raise ValueError("Field 'model' cannot be empty or whitespace.")
+        return v_stripped
 
 
 class LoopConfig(BaseModel):
@@ -52,6 +76,15 @@ class LoopConfig(BaseModel):
     checkpoint_dir: str = Field(
         default=".chawkidaar/checkpoints", description="Directory for checkpoints"
     )
+
+    @field_validator("state_file_path", "checkpoint_dir")
+    @classmethod
+    def validate_path_strings(cls, v: str, info) -> str:
+        v_stripped = v.strip()
+        if not v_stripped:
+            msg = f"Field '{info.field_name}' cannot be empty or whitespace."
+            raise ValueError(msg)
+        return v_stripped
 
 
 class VerificationConfig(BaseModel):

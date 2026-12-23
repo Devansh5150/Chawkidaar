@@ -1,5 +1,6 @@
 """Configuration module for Chawkidaar."""
 
+from chawkidaar.config.env import EnvConfigResolver, redact_config_dict
 from chawkidaar.config.exceptions import (
     ConfigError,
     ConfigFileNotFoundError,
@@ -15,6 +16,7 @@ from chawkidaar.config.schema import (
     TelegramConfig,
     VerificationConfig,
 )
+from chawkidaar.config.validator import ConfigValidator, validate_config
 
 __all__ = [
     "ProjectConfig",
@@ -24,6 +26,10 @@ __all__ = [
     "VerificationConfig",
     "TelegramConfig",
     "ConfigManager",
+    "ConfigValidator",
+    "validate_config",
+    "EnvConfigResolver",
+    "redact_config_dict",
     "ConfigError",
     "ConfigFileNotFoundError",
     "InvalidConfigFormatError",

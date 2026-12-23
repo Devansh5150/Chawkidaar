@@ -8,6 +8,7 @@ project:
 agent:
   agent_type: "antigravity"
   model: "gemini-3.6-flash"
+  command: ""  # for agent_type "custom": reads the task on stdin
   max_loops: 10
   timeout_seconds: 600
 

@@ -9,3 +9,7 @@ The GitHub Integration module links Chawkidaar task execution to GitHub Epics, F
 - Automatic issue state updates upon task completion or approval.
 - Pull request creation and comment syncing.
 - Action status reporting.
+
+## Status
+
+Not built. This is a plan.

@@ -5,10 +5,10 @@ from chawkidaar.main import app
 runner = CliRunner()
 
 
-def test_status():
-    result = runner.invoke(app, ["status"])
+def test_status(tmp_path):
+    result = runner.invoke(app, ["status", "-C", str(tmp_path)])
     assert result.exit_code == 0
-    assert "Chawkidaar is active" in result.stdout
+    assert "No runs yet" in result.stdout
 
 
 def test_doctor():
